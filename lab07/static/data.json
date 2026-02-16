@@ -1,0 +1,14 @@
+{
+  "name": "6gb2mail",
+  "version": "1.0.0",
+  "description": "send email to yourself",
+  "main": "m0603.js",
+  "dependencies": {
+    "nodemailer": "^6.9.0"
+  },
+  "scripts": {
+    "test": "echo \"Tests are not supported\""
+  },
+  "author": "akainom",
+  "license": "GPL-3.0-only"
+}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fetch</title>
+</head>
+<body>
+    <div id="res">Result: </div>
+    <script>
+        const div = document.getElementById("res");
+        const url = "http://localhost:5000/api/name"
+        
+        fetch(url)
+        .then(response => 
+            response.text()
+        )
+        .then(text => 
+            div.innerText = text
+        );
+    </script>
+</body>
+</html>

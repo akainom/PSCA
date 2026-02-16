@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XmlHttp</title>
+</head>
+<body>
+    <h1>xml HTTP Request</h1>
+    <div>Added info: 
+        <p id="child"></p>
+    </div>
+
+    <script>
+        const loadrequest = () => {
+            const paragraph = document.getElementById("child")
+            const xmlhttprequest = new XMLHttpRequest();
+
+            console.log("dsadwasdsa");
+
+            xmlhttprequest.open('GET', 'http://127.0.0.1:5000/api/name', true);
+
+            xmlhttprequest.onload = () => {
+                console.log(`request.responseText: ${xmlhttprequest.responseText}, status: ${xmlhttprequest.status}`);
+                if (xmlhttprequest.status === 200) {paragraph.textContent = xmlhttprequest.responseText;}
+
+            };
+            
+            xmlhttprequest.send();
+            }
+
+        
+
+        document.addEventListener('DOMContentLoaded', loadrequest);
+    </script>
+</body>
+</html>

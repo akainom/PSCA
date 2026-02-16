@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>upload</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h1>upload</h1>
+    <form method="POST" action="/upload-raw" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>файл для загрузки:</label><br>
+            <input type="file" name="fileUpload" required>
+        </div>
+        <div class="form-group">
+            <button type="submit">Загрузить</button>
+        </div>
+    </form>
+    
+    <hr>
+    
+    <h2>Загруженные файлы</h2>
+    <a href="/files">Просмотреть все файлы в директории static</a>
+</body>
+</html>

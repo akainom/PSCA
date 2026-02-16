@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dbe API Client</title>
+</head>
+<body>
+    <div class="container">
+        <h1>dbe API Client</h1>
+        
+        <div class="input-group">
+            <label for="idInput">ID:</label>
+            <input type="number" id="idInput" placeholder="Enter ID">
+        </div>
+        
+        <div class="input-group">
+            <label for="nameInput">Name:</label>
+            <input type="text" id="nameInput" placeholder="Enter name">
+        </div>
+        
+        <div class="input-group">
+            <label for="bdayInput">Bday:</label>
+            <input type="text" id="bdayInput" placeholder="Enter birthday">
+        </div>
+
+        <div>
+            <button id="getBtn">GET</button>
+            <button id="postBtn">POST</button>
+            <button id="putBtn">PUT</button>
+            <button id="deleteBtn">DELETE</button>
+        </div>
+
+        <h3>Response:</h3>
+        <pre id="responseOutput"></pre>
+    </div>
+
+    <script>
+        const idInput = document.getElementById('idInput');
+        const nameInput = document.getElementById('nameInput');
+        const bdayInput = document.getElementById('bdayInput');
+        const responseOutput = document.getElementById('responseOutput');
+
+        const baseUrl = '/api/db';
+
+        document.getElementById('getBtn').addEventListener('click', async() => {
+            try {
+                const response = await fetch(baseUrl);
+                const data = await response.json();
+                responseOutput.textContent = JSON.stringify(data);
+            } catch (err) {
+                responseOutput.textContent = 'GET Error: ' + err.message;
+            }
+        });
+
+        document.getElementById('postBtn').addEventListener('click', async() => {
+            try {
+                const name = nameInput.value;
+                const bday = bdayInput.value;
+
+                const response = await fetch(baseUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ name, bday })
+                });
+
+                const data = await response.json();
+                responseOutput.textContent = JSON.stringify(data);
+            } catch (err) {
+                responseOutput.textContent = 'POST Error: ' + err.message;
+            }
+        });
+
+        document.getElementById('putBtn').addEventListener('click', async() => {
+            try {
+                const id = parseInt(idInput.value);
+                const name = nameInput.value;
+                const bday = bdayInput.value;
+
+                const response = await fetch(baseUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ id, name, bday })
+                });
+
+                const data = await response.json();
+                responseOutput.textContent = JSON.stringify(data);
+            } catch (err) {
+                responseOutput.textContent = 'PUT Error: ' + err.message;
+            }
+        });
+
+        document.getElementById('deleteBtn').addEventListener('click', async() => {
+            try {
+                const id = parseInt(idInput.value);
+
+                const response = await fetch(baseUrl + '?id=' + id, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+                responseOutput.textContent = JSON.stringify(data);
+            } catch (err) {
+                responseOutput.textContent = 'DELETE Error: ' + err.message;
+            }
+        });
+    </script>
+</body>
+</html>

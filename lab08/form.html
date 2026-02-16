@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>form</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <form method="POST" action="/formparameter">
+        <div class="form-group">
+            <label>Text:</label>
+            <input type="text" name="textField" value="Пример текста">
+        </div>
+        <div class="form-group">
+            <label>Number:</label>
+            <input type="number" name="numberField" value="42">
+        </div>
+        <div class="form-group">
+            <label>Date:</label>
+            <input type="date" name="dateField" value="2024-01-01">
+        </div>
+        <div class="form-group">
+            <label>Checkbox:</label>
+            <input type="checkbox" name="checkboxField" value="checked" checked> Включено
+        </div>
+        <div class="form-group">
+            <label>Radio:</label>
+            <input type="radio" name="radioField" value="option1" checked> Опция 1
+            <input type="radio" name="radioField" value="option2"> Опция 2
+        </div>
+        <div class="form-group">
+            <label>Textarea:</label><br>
+            <textarea name="textareaField">Многострочный текст</textarea>
+        </div>
+        <div class="form-group">
+            <input type="submit" name="submitBtn" value="Сохранить">
+            <input type="submit" name="submitBtn" value="Отправить">
+        </div>
+    </form>
+
+    <hr>
+
+    <h1>Длинное сообщение</h1>
+    <form method="POST" action="/req-data">
+        <div class="form-group">
+            <textarea name="message" rows="10" cols="50" placeholder="Введите длинное сообщение для демонстрации порционной обработки...">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</textarea>
+        </div>
+        <div class="form-group">
+            <button type="submit">Отправить</button>
+        </div>
+    </form>
+</body>
+</html>

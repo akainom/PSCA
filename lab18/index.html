@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab14</title>
+</head>
+<body>
+
+<div>
+    <h2>Список кафедр (GET /api/pulpits)</h2>
+    <button onclick="loadPulpits()">Загрузить список</button>
+    <pre id="pulpitsList"></pre>
+</div>
+
+<hr>
+
+<div>
+    <h2>Добавить кафедру (POST /api/pulpits)</h2>
+    Код: <input type="text" id="addPulpit" placeholder="PULPIT"><br><br>
+    Название: <input type="text" id="addPulpitName" placeholder="PULPIT_NAME"><br><br>
+    Факультет: <input type="text" id="addFaculty" placeholder="FACULTY"><br><br>
+    <button onclick="addPulpit()">Добавить</button>
+    <pre id="addResult"></pre>
+</div>
+
+<hr>
+
+<div>
+    <h2>Обновить кафедру (PUT /api/pulpits)</h2>
+    Код: <input type="text" id="updatePulpit" placeholder="PULPIT"><br><br>
+    Новое название: <input type="text" id="updatePulpitName" placeholder="PULPIT_NAME"><br><br>
+    Новый факультет: <input type="text" id="updateFaculty" placeholder="FACULTY"><br><br>
+    <button onclick="updatePulpit()">Обновить</button>
+    <pre id="updateResult"></pre>
+</div>
+
+<hr>
+
+<div>
+    <h2>Удалить кафедру (DELETE /api/pulpits/xyz)</h2>
+    Код кафедры: <input type="text" id="deletePulpit" placeholder="PULPIT"><br><br>
+    <button onclick="deletePulpit()">Удалить</button>
+    <pre id="deleteResult"></pre>
+</div>
+
+<script>
+async function request(url, options = {}) {
+    try {
+        const response = await fetch(url, options);
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || 'Ошибка сервера');
+        }
+        return data;
+    } catch (err) {
+        return { error: err.message };
+    }
+}
+
+async function loadPulpits() {
+    const result = await request('/api/pulpits');
+    document.getElementById('pulpitsList').textContent = JSON.stringify(result, null, 2);
+}
+
+async function addPulpit() {
+    const pulpit = document.getElementById('addPulpit').value.trim();
+    const pulpitName = document.getElementById('addPulpitName').value.trim();
+    const faculty = document.getElementById('addFaculty').value.trim();
+
+    if (!pulpit || !pulpitName || !faculty) {
+        document.getElementById('addResult').textContent = 'Заполните все поля';
+        return;
+    }
+
+    const result = await request('/api/pulpits', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ PULPIT: pulpit, PULPIT_NAME: pulpitName, FACULTY: faculty })
+    });
+
+    document.getElementById('addResult').textContent = JSON.stringify(result, null, 2);
+}
+
+async function updatePulpit() {
+    const pulpit = document.getElementById('updatePulpit').value.trim();
+    const pulpitName = document.getElementById('updatePulpitName').value.trim();
+    const faculty = document.getElementById('updateFaculty').value.trim();
+
+    if (!pulpit) {
+        document.getElementById('updateResult').textContent = 'Укажите код кафедры';
+        return;
+    }
+
+    const body = {};
+    if (pulpitName) body.PULPIT_NAME = pulpitName;
+    if (faculty) body.FACULTY = faculty;
+
+    const result = await request('/api/pulpits', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ PULPIT: pulpit, ...body })
+    });
+
+    document.getElementById('updateResult').textContent = JSON.stringify(result, null, 2);
+}
+
+async function deletePulpit() {
+    const pulpit = document.getElementById('deletePulpit').value.trim();
+
+    if (!pulpit) {
+        document.getElementById('deleteResult').textContent = 'Укажите код кафедры';
+        return;
+    }
+
+    const result = await request(`/api/pulpits/${pulpit}`, {
+        method: 'DELETE'
+    });
+
+    document.getElementById('deleteResult').textContent = JSON.stringify(result, null, 2);
+}
+</script>
+
+</body>
+</html>
